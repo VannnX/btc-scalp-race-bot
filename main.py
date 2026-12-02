@@ -1,22 +1,27 @@
 """BTC scalp race bot for make.fun bounty btc-race-4h-20261201-1000.
 
+v2 (resubmission): LEVEL_BARS 30 -> 25, SCALP_MAX_HOLD 6 -> 12,
+READD_TIMEOUT 8 -> 12, READD_DROP 0.0005 -> 0.001. Dev net PnL
++$7.62 -> +$19.36, max drawdown 1.30% -> 0.86%, cold-block loss
+38% smaller; the changes sit on broad plateaus, not knife-edge fits.
+
 Strategy (see BACKTEST.md for the numbers): a slow trend core plus two
 trade generators that exist so the entry can meet the race's 20-trade
 guardrail in any 4-hour window, not just a trending one.
 
 - CORE (trend): when the close is above its 60-bar average, buy all cash
-  on an EMA(8) cross above EMA(21) (or, if the trend has held 30 bars
+  on an EMA(8) cross above EMA(21) (or, if the trend has held 25 bars
   with no cross, on the level EMA(8) > EMA(21)). Exit the whole position
   on a 1.2% trailing stop from the peak close, on the close falling
   0.5% under the 60-bar average, or on a 2% loss against cost.
   While long, the core banks micro-swings: it trims $120 whenever the
   close bounces 0.10% off the lowest close since the last trim, and
   buys $100 back (or $200 when cash allows) when the price pulls back
-  0.05% from the trim, ticks 0.05% above it, or 8 bars pass; a trim
-  also fires on an uptick if 30 bars pass with no trim. At most one
+  0.10% from the trim, ticks 0.05% above it, or 12 bars pass; a trim
+  also fires on an uptick if 25 bars pass with no trim. At most one
   trim is ever outstanding, so the core never shrinks away.
 - SCALP (flat only): when flat, buy $100 on an EMA(3) cross above
-  EMA(8) and sell on +0.12%, -0.10%, after 6 bars, or on EMA(3)
+  EMA(8) and sell on +0.12%, -0.10%, after 12 bars, or on EMA(3)
   crossing back under EMA(8).
 
 Everything is deterministic: float64 arithmetic on closes only, no
