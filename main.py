@@ -42,16 +42,16 @@ TREND_BARS = 60
 CORE_TRAIL = 0.012       # trailing stop, fraction below peak close
 CORE_STOP = 0.02         # hard stop, fraction below position cost
 TREND_BREAK = 0.995      # exit when close falls under 99.5% of SMA(60)
-LEVEL_BARS = 30          # bars of uptrend + flat before a level entry
+LEVEL_BARS = 25          # bars of uptrend + flat before a level entry (v2: was 30)
 # Core trim / re-add (micro-swing) parameters.
 TRIM_USD = 120
 READD_USD = 100
 SWEEP_USD = 200
 BOUNCE = 0.001           # trim when close is 0.10% above the swing low
-READD_DROP = 0.0005      # re-add on a 0.05% pullback from the trim price
+READD_DROP = 0.001      # re-add on a 0.10% pullback from the trim price (v2: deeper pullback = better re-entry)
 READD_UP = 0.0005        # ... or a 0.05% tick above it
 TRIM_GAP = 3             # minimum bars between trims
-READD_TIMEOUT = 8        # bars after a trim before re-adding at market
+READD_TIMEOUT = 12        # bars after a trim before re-adding at market (v2: was 8)
 STALE_BARS = 30          # bars with no trim before trimming on an uptick
 # Scalp parameters (flat only).
 SCALP_FAST = 3
@@ -59,7 +59,7 @@ SCALP_SLOW = 8
 SCALP_USD = 100
 SCALP_TP = 0.0012
 SCALP_SL = 0.001
-SCALP_MAX_HOLD = 6
+SCALP_MAX_HOLD = 12  # v2: was 6; a longer hold lets scalps ride to TP instead of timing out
 
 
 class Ema:
